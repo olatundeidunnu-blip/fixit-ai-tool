@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <title>FixIt — Find the fix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="FixIt home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 14l-4-4z"/></svg></span>FixIt</a>
+    <nav class="nav"><a class="active" href="#top">Home</a><a href="#categories">Categories</a><a href="#popular">Popular guides</a><a href="#saved" id="savedNav">Saved cases <span id="savedCount"></span></a><button class="signin" id="signIn">Sign in</button></nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero">
+      <div class="eyebrow">Straightforward tech support</div>
+      <h1>What's not<br>working?</h1>
+      <p>Find the problem. Follow a solution.</p>
+      <div class="search-wrap"><form class="searchbox" id="searchForm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Search an error code or problem…" autocomplete="off" aria-label="Search an error code or problem"><button type="submit">Search</button></form><div class="results" id="results"></div><div class="search-hint">Try “Wi-Fi”, “Unity won’t open” or an error code</div></div>
+      <div class="hero-stat"><strong>Clear, guided fixes</strong>Written guides plus AI troubleshooting</div>
+    </section>
+    <section class="assistant-panel" id="assistant">
+      <div class="assistant-intro"><div class="assistant-badge">✦</div><div><span class="assistant-kicker">FIXIT AI ASSISTANT <span class="local-badge" id="aiStatus">CHECKING…</span></span><h2>Tell me what’s going wrong.</h2><p>Describe the error. I’ll explain likely causes, ask follow-up questions, and give you steps to try.</p></div><div class="assistant-tools"><button class="scan-button" id="scanButton" type="button"><span>⌕</span> Quick device check</button><a class="scan-button helper-download" href="fixit-windows-helper.ps1" download><span>↓</span> Windows guided repair</a></div></div>
+      <div class="scan-results" id="scanResults" aria-live="polite" hidden></div>
+      <div class="chat-window" id="chatWindow" aria-live="polite"><div class="chat-message assistant-message"><span class="assistant-avatar">✦</span><div><b>FixIt AI</b><p>What isn’t working? You can describe the problem or paste an error message.</p><div class="suggestion-chips"><button type="button" data-prompt="My Wi-Fi is connected but there is no internet">Wi-Fi problem</button><button type="button" data-prompt="Unity project won't open">Unity won’t open</button><button type="button" data-prompt="My app keeps crashing">App keeps crashing</button></div></div></div></div>
+      <form class="assistant-input" id="assistantForm"><input id="assistantPrompt" autocomplete="off" placeholder="Describe the problem or paste an error…" aria-label="Describe a tech problem"><button type="submit" aria-label="Send message">Send <span>↑</span></button></form>
+      <p class="assistant-disclaimer">AI replies send your recent chat turns to the OpenAI API using the key configured on the local server. Chat is kept in this page only and not saved by FixIt; API response storage is disabled. API usage may incur charges. Don’t send passwords or recovery codes. Device scan results are not sent automatically.</p>
+    </section>
+    <section class="section" id="categories"><div class="section-head"><div><h2>Browse by device</h2><p>Choose a category to find a guided solution.</p></div></div><div class="category-grid" id="categoryGrid"></div></section>
+    <section class="section" id="popular"><div class="section-head"><div><h2>Popular problems</h2><p>Start with one of the issues people solve most.</p></div><button class="text-button" id="allProblems">View all →</button></div><div class="problem-grid" id="problemGrid"></div></section>
+    <section class="feature-band"><div class="feature-copy"><div class="eyebrow">A better way to troubleshoot</div><h2>Small steps. Clear answers.</h2><p>Answer a few simple questions and FixIt will guide you to a relevant, beginner-friendly checklist. You stay in control at every step.</p></div><div class="feature-points"><div class="point"><span class="check">✓</span><b>Guided questions</b><span>Follow a route shaped by your answers.</span></div><div class="point"><span class="check">✓</span><b>Understandable steps</b><span>Plain language, one action at a time.</span></div><div class="point"><span class="check">✓</span><b>Save a case</b><span>Keep useful guides on this device.</span></div><div class="point"><span class="check">✓</span><b>Give feedback</b><span>Tell us whether the steps helped.</span></div></div></section>
+    <section class="community-promo"><div class="community-symbol">◎</div><div><div class="eyebrow">Community patterns preview</div><h2>Learn from fixes that helped.</h2><p>When FixIt has enough shared reports, it can show how often a safe step helped and when those reports were collected.</p></div><div class="community-preview"><span class="sample-label">ILLUSTRATIVE SAMPLE</span><strong>72 <small>of 100</small></strong><span>example reports say a safe Wi-Fi restart helped</span><small class="date-label">Demo figures only · not live user reports</small></div></section>
+    <section class="section" id="saved"><div class="section-head"><div><h2>My saved guides</h2><p>Only guides you choose to save are kept in this browser. Troubleshooting sessions are not saved.</p></div></div><div class="problem-grid" id="savedGrid"></div></section>
+  </main>
+  <footer class="shell footer"><span>© 2026 FixIt · Understand. Troubleshoot. Resolve.</span><span>Guides are educational. Back up important files before changing system settings.</span></footer>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><h2 id="modalTitle">Troubleshooting</h2><p id="modalSub">Let's narrow it down.</p></div><button class="close" id="closeModal" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
