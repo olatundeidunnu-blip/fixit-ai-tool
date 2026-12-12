@@ -1,4 +1,4 @@
-  const categories=[
+const categories=[
     {id:'windows',name:'Windows',sub:'PC, errors & settings',icon:'▦'},
     {id:'gaming',name:'Gaming',sub:'Games, launchers & play',icon:'◈'},
     {id:'mobile',name:'Mobile',sub:'iPhone & Android',icon:'▯'},
@@ -116,12 +116,12 @@
   function addChatMessage(role,text,actions=[]){const row=document.createElement('div');row.className=`chat-message ${role==='user'?'user-message':'assistant-message'}`;if(role!=='user'){const avatar=document.createElement('span');avatar.className='assistant-avatar';avatar.textContent='✦';row.appendChild(avatar)}const content=document.createElement('div');if(role!=='user'){const label=document.createElement('b');label.textContent='FixIt AI';content.appendChild(label)}const paragraph=document.createElement('p');paragraph.textContent=text;content.appendChild(paragraph);actions.forEach(action=>{const button=document.createElement('button');button.className='chat-action';button.type='button';button.textContent=action.label;button.onclick=action.onClick;content.appendChild(button)});row.appendChild(content);chatWindow.appendChild(row);chatWindow.scrollTop=chatWindow.scrollHeight;return row}
   function errorGuide(error,response){
     const status=response?.status;
-    if(status===405)return ['The page is reaching a web server that does not provide FixIt’s chat API. This commonly happens when the page is opened with an IDE preview or Live Server.','In a terminal, run npm start from the “ai tool” folder and leave that terminal open.','Open http://127.0.0.1:4173 in your browser, then send the question again. Do not open index.html directly or use the IDE preview address.'];
-    if(status===503)return ['Add OPENAI_API_KEY=your_key to the .env file in the “ai tool” folder.','Restart FixIt with npm start, then reload the page.','Keep the key private and do not paste it into the chat.'];
-    if(status===429)return ['Wait about a minute before sending another message.','If this keeps happening, check the API project usage limit and billing settings.'];
-    if(status===502)return ['Check that the computer is online and can reach the OpenAI API.','Check that the API key is valid and the configured model is available to your API project.','Restart FixIt and try again.'];
-    if(error instanceof TypeError)return ['In a terminal, open the “ai tool” folder and run npm start.','Open the local address printed in the terminal (usually http://127.0.0.1:4173).','Reload the page and send your question again.'];
-    return ['Check that FixIt is running and that the local page has finished loading.','Try sending the question again. If it still fails, note the full error message and status code.'];
+    if(status===405)return ['The chat function only accepts POST requests to /api/chat.','Reload the page and try sending your message again.','If the problem continues, check that netlify/functions/chat.mjs is deployed on Netlify.'];
+    if(status===503)return ['Check that OPENAI_API_KEY is set in your Netlify project environment variables.','Trigger a new deploy on Netlify after saving environment variables.','Keep your API key private and do not paste it into the chat.'];
+    if(status===429)return ['Wait about a minute before sending another message.','If this keeps happening, check your OpenAI API usage limit and billing settings.'];
+    if(status===502)return ['Check that the site is online and can reach the AI service.','Verify that OPENAI_API_KEY is valid and OPENAI_MODEL is available on your API project.','Try sending your question again.'];
+    if(error instanceof TypeError)return ['Check your internet connection and reload the page.','Confirm that /api/chat is available on your deployed site.','Try sending your question again.'];
+    return ['Check that the page has finished loading.','Try sending your question again. If it still fails, note the full error message and status code.'];
   }
   assistantForm.onsubmit=async event=>{
     event.preventDefault();const text=assistantPrompt.value.trim();if(!text||assistantBusy)return;
