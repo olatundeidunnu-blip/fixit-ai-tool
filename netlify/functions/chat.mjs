@@ -5,11 +5,17 @@ export default async (req, context) => {
 
   try {
     const body = await req.json();
-    const apiKey = Netlify.env.get("OPENAI_API_KEY");
-    const model = Netlify.env.get("OPENAI_MODEL") || "gpt-4o-mini";
+    const apiKey = Netlify.env.get("GROQ_API_KEY") || Netlify.env.get("OPENAI_API_KEY");
+    const model =
+      Netlify.env.get("GROQ_MODEL") ||
+      Netlify.env.get("OPENAI_MODEL") ||
+      "openai/gpt-oss-20b";
 
     if (!apiKey) {
-      return Response.json({ error: "OPENAI_API_KEY is not configured." }, { status: 503 });
+      return Response.json(
+        { error: "GROQ_API_KEY is not configured." },
+        { status: 503 }
+      );
     }
 
     const messages = Array.isArray(body.messages)
@@ -22,7 +28,7 @@ export default async (req, context) => {
       return Response.json({ error: "No messages provided." }, { status: 400 });
     }
 
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -38,7 +44,7 @@ export default async (req, context) => {
 
     if (!response.ok) {
       return Response.json(
-        { error: data?.error?.message || `OpenAI request failed (${response.status}).` },
+        { error: data?.error?.message || `Groq request failed (${response.status}).` },
         { status: response.status }
       );
     }
